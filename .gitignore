@@ -1,0 +1,65 @@
+## Build
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+.msbuilduser
+
+## Visual Studio / VS Code
+.vs/
+*.user
+*.userosscache
+*.suo
+*.cache
+*.vsidx
+*.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+## .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+
+## NuGet
+**/packages/*
+!**/packages/build/
+
+## MAUI / mobile
+*.apk
+*.aab
+*.ipa
+*.app
+*.dSYM.zip
+*.keystore
+*.jks
+local.properties
+
+## Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## macOS
+.DS_Store
+
+## Rider
+.idea/
+
+## User secrets / env (älä commitoi avaimia)
+**/secrets.json
+.env
+.env.*
+
+## Cursor (valinnainen – poista kommentti jos haluat jakaa)
+# .cursor/

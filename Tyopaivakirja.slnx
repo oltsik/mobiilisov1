@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Tyopaivakirja/Tyopaivakirja.csproj">
+    <Deploy />
+  </Project>
+</Solution>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Työpäiväkirja</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --muted: #64748b;
+      --text: #0f172a;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --soft: #f1f5f9;
+      --success: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px 0;
+      font-size: 32px;
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+    }
+
+    .subtext {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .row-add-project {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: end;
+    }
+
+    .button-stack {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      background: white;
+      color: var(--text);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 150px;
+      line-height: 1.5;
+    }
+
+    .speech-box {
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button.secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover {
+      background: #f8fafc;
+    }
+
+    button.danger {
+      background: var(--danger);
+    }
+
+    button.danger:hover {
+      background: var(--danger-dark);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .hint {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .entry {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .entry-project {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .entry-date,
+    .entry-time {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .entry-text {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .empty {
+      border: 1px dashed var(--border);
+      background: white;
+      color: var(--muted);
+      border-radius: 18px;
+      padding: 24px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .row,
+      .row-add-project {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Työpäiväkirja</h1>
+      <p>
+        Valitse projekti, sanele tai kirjoita päivän tapahtumat, tallenna merkintä
+        ja vie kaikki merkinnät tekstitiedostoksi.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Uusi merkintä</h2>
+        <div class="subtext">
+          Luo päiväkirjamerkintä puheesta tai tekstistä.
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="projectSelect">Projekti</label>
+            <select id="projectSelect"></select>
+          </div>
+          <div>
+            <label for="dateInput">Päivämäärä</label>
+            <input id="dateInput" type="date" />
+          </div>
+        </div>
+
+        <div class="row-add-project">
+          <div>
+            <label for="newProjectInput">Lisää uusi projekti</label>
+            <input id="newProjectInput" type="text" placeholder="Esim. Asiakasprojekti A" />
+          </div>
+          <div class="button-stack">
+            <button id="addProjectBtn" type="button">Lisää projekti</button>
+            <button id="deleteProjectBtn" class="secondary" type="button">Poista valittu projekti</button>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="button-row">
+            <button id="micBtn" type="button">Aloita sanelu</button>
+            <span class="badge" id="statusBadge">Valmis saneluun</span>
+          </div>
+
+          <div class="hint" id="hintBox">
+            Sanelu toimii vain selaimissa, jotka tukevat puheentunnistusta.
+            Jos sanelu ei toimi, voit kirjoittaa tekstin käsin.
+          </div>
+
+          <label for="dictationInput">Sanelu tai vapaa teksti</label>
+          <textarea
+            id="dictationInput"
+            placeholder="Kirjoita tai sanele tähän mitä teit päivän aikana..."
+          ></textarea>
+        </div>
+
+        <label for="generatedEntryInput">Luotu päiväkirjamerkintä</label>
+        <textarea
+          id="generatedEntryInput"
+          placeholder="Valmis päiväkirjamerkintä näkyy tässä..."
+          style="min-height: 190px;"
+        ></textarea>
+
+        <div class="button-row" style="margin-top:16px;">
+          <button id="saveBtn" type="button">Tallenna merkintä</button>
+          <button id="clearBtn" class="secondary" type="button">Tyhjennä luonnos</button>
+          <button id="exportBtn" class="secondary" type="button">Vie TXT</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tallennetut merkinnät</h2>
+        <div class="subtext" id="entriesCount">Yhteensä 0 tallennettua merkintää.</div>
+        <div class="entry-list" id="entriesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PROJECTS = [
+      "ERP-uudistus",
+      "MES-kehitys",
+      "Power BI -raportointi",
+      "Integraatioprojekti"
+    ];
+
+    const STORAGE_KEY_ENTRIES = "tyopaivakirja.entries.v1";
+    const STORAGE_KEY_PROJECTS = "tyopaivakirja.projects.v1";
+
+    const projectSelect = document.getElementById("projectSelect");
+    const dateInput = document.getElementById("dateInput");
+    const newProjectInput = document.getElementById("newProjectInput");
+    const addProjectBtn = document.getElementById("addProjectBtn");
+    const deleteProjectBtn = document.getElementById("deleteProjectBtn");
+    const micBtn = document.getElementById("micBtn");
+    const statusBadge = document.getElementById("statusBadge");
+    const hintBox = document.getElementById("hintBox");
+    const dictationInput = document.getElementById("dictationInput");
+    const generatedEntryInput = document.getElementById("generatedEntryInput");
+    const saveBtn = document.getElementById("saveBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const entriesList = document.getElementById("entriesList");
+    const entriesCount = document.getElementById("entriesCount");
+
+    let projects = loadProjects();
+    let entries = loadEntries();
+    let isListening = false;
+    let interimText = "";
+    let recognition = null;
+    let speechSupported = false;
+
+    init();
+
+    function init() {
+      dateInput.value = new Date().toISOString().slice(0, 10);
+      renderProjects();
+      renderEntries();
+      setupSpeechRecognition();
+      bindEvents();
+      updateGeneratedEntry();
+      updateButtons();
+    }
+
+    function bindEvents() {
+      projectSelect.addEventListener("change", updateGeneratedEntry);
+      dateInput.addEventListener("change", updateGeneratedEntry);
+
+      dictationInput.addEventListener("input", () => {
+        interimText = "";
+        updateGeneratedEntry();
+      });
+
+      generatedEntryInput.addEventListener("input", () => {
+        updateButtons();
+      });
+
+      addProjectBtn.addEventListener("click", addProject);
+      deleteProjectBtn.addEventListener("click", deleteSelectedProject);
+
+      newProjectInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          addProject();
+        }
+      });
+
+      micBtn.addEventListener("click", toggleListening);
+      saveBtn.addEventListener("click", saveEntry);
+      clearBtn.addEventListener("click", clearDraft);
+      exportBtn.addEventListener("click", exportEntries);
+    }
+
+    function loadProjects() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PROJECTS));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return [...DEFAULT_PROJECTS];
+    }
+
+    function loadEntries() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES));
+        if (Array.isArray(saved)) return saved;
+      } catch (e) {}
+      return [];
+    }
+
+    function saveProjects() {
+      localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(projects));
+    }
+
+    function saveEntriesToStorage() {
+      localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(entries));
+    }
+
+    function renderProjects() {
+      const current = projectSelect.value || projects[0];
+      projectSelect.innerHTML = "";
+
+      projects.forEach((project) => {
+        const option = document.createElement("option");
+        option.value = project;
+        option.textContent = project;
+        projectSelect.appendChild(option);
+      });
+
+      if (projects.includes(current)) {
+        projectSelect.value = current;
+      } else if (projects.length > 0) {
+        projectSelect.value = projects[0];
+      }
+    }
+
+    function addProject() {
+      const value = newProjectInput.value.trim();
+      if (!value) return;
+
+      if (!projects.includes(value)) {
+        projects.push(value);
+        saveProjects();
+        renderProjects();
+      }
+
+      projectSelect.value = value;
+      newProjectInput.value = "";
+      updateGeneratedEntry();
+    }
+
+    function deleteSelectedProject() {
+      const selected = projectSelect.value;
+      if (!selected) return;
+
+      if (projects.length <= 1) {
+        alert("Viimeistä projektia ei voi poistaa.");
+        return;
+      }
+
+      const confirmed = confirm(
+        `Poistetaanko projekti "${selected}" projektivalikosta?\n\nVanhoja päiväkirjamerkintöjä ei poisteta.`
+      );
+
+      if (!confirmed) return;
+
+      const oldIndex = projects.indexOf(selected);
+      projects = projects.filter((project) => project !== selected);
+
+      saveProjects();
+      renderProjects();
+
+      const nextIndex = Math.min(oldIndex, projects.length - 1);
+      projectSelect.value = projects[nextIndex];
+
+      setHint(`Projekti "${selected}" poistettiin projektivalikosta. Vanhat merkinnät säilyivät.`);
+      updateGeneratedEntry();
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr);
+      return d.toLocaleDateString("fi-FI", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    function formatTimestamp(dateStr) {
+      return new Date(dateStr).toLocaleString("fi-FI");
+    }
+
+    function cleanSentence(text) {
+      const cleaned = text.trim().replace(/\s+/g, " ");
+      if (!cleaned) return "";
+      const sentence = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+      return /[.!?]$/.test(sentence) ? sentence : sentence + ".";
+    }
+
+    function createDiaryEntry(project, dictation, date) {
+      const body = cleanSentence(dictation);
+      if (!body) return "";
+
+      return [
+        `Työskentelin projektissa ${project} ${formatDate(date)}.`,
+        "",
+        `Päivän merkintä: ${body}`,
+      ].join("\n");
+    }
+
+    function updateGeneratedEntry() {
+      const combined = `${dictationInput.value} ${interimText}`.trim();
+      generatedEntryInput.value = createDiaryEntry(
+        projectSelect.value,
+        combined,
+        dateInput.value
+      );
+      updateButtons();
+    }
+
+    function updateButtons() {
+      saveBtn.disabled = !generatedEntryInput.value.trim();
+      exportBtn.disabled = entries.length === 0;
+    }
+
+    function setStatus(text) {
+      statusBadge.textContent = text;
+    }
+
+    function setHint(text) {
+      hintBox.textContent = text;
+    }
+
+    function setupSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        speechSupported = false;
+        micBtn.disabled = true;
+        setStatus("Puheentunnistusta ei tueta");
+        setHint("Tässä selaimessa ei ole puheentunnistustukea. Voit silti kirjoittaa tekstin käsin.");
+        return;
+      }
+
+      speechSupported = true;
+      recognition = new SpeechRecognition();
+      recognition.lang = "fi-FI";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.textContent = "Pysäytä sanelu";
+        micBtn.classList.add("danger");
+        setStatus("Kuuntelen sanelua...");
+        setHint("Puhu normaalisti. Lopeta painamalla nappia uudelleen.");
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        interimText = "";
+        micBtn.textContent = "Aloita sanelu";
+        micBtn.classList.remove("danger");
+        setStatus("Sanelu pysäytetty");
+        updateGeneratedEntry();
+      };
+
+      recognition.onerror = (event) => {
+        isListening = false;
+        interimText = "";
+        micBtn.textContent = "Aloita sanelu";
+        micBtn.classList.remove("danger");
+
+        const code = event && event.error ? event.error : "unknown";
+        const messages = {
+          "not-allowed": "Mikrofonin käyttö estettiin selaimessa.",
+          "service-not-allowed": "Puhepalvelu ei ole sallittu tässä ympäristössä.",
+          "audio-capture": "Mikrofonia ei löydy tai siihen ei saada yhteyttä.",
+          "no-speech": "Puhetta ei tunnistettu. Kokeile uudelleen.",
+          "network": "Puheentunnistus epäonnistui verkkovirheen vuoksi.",
+          "aborted": "Sanelu keskeytettiin."
+        };
+
+        setStatus(messages[code] || ("Puheentunnistusvirhe: " + code));
+        setHint("Jos sanelu ei toimi, kokeile Chromea tai Edgeä tai kirjoita teksti käsin.");
+        updateGeneratedEntry();
+      };
+
+      recognition.onresult = (event) => {
+        let finalText = "";
+        let liveText = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalText += transcript + " ";
+          } else {
+            liveText += transcript;
+          }
+        }
+
+        if (finalText) {
+          dictationInput.value = `${dictationInput.value} ${finalText}`.trim();
+        }
+
+        interimText = liveText.trim();
+        updateGeneratedEntry();
+      };
+    }
+
+    async function toggleListening() {
+      if (!speechSupported || !recognition) {
+        setStatus("Puheentunnistus ei ole käytettävissä");
+        return;
+      }
+
+      if (isListening) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+        return;
+      }
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(track => track.stop());
+        }
+        setStatus("Käynnistetään sanelua...");
+        setHint("Hyväksy mikrofonilupa selaimessa, jos siitä kysytään.");
+        recognition.start();
+      } catch (e) {
+        setStatus("Mikrofonin avaaminen ei onnistunut");
+        setHint("Tarkista selainlupa ja käyttöjärjestelmän mikrofonioikeus.");
+      }
+    }
+
+    function saveEntry() {
+      const finalEntry = generatedEntryInput.value.trim();
+      if (!finalEntry) return;
+
+      const item = {
+        id: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString()),
+        project: projectSelect.value,
+        date: dateInput.value,
+        dictation: dictationInput.value.trim(),
+        generatedEntry: finalEntry,
+        createdAt: new Date().toISOString()
+      };
+
+      entries.unshift(item);
+      saveEntriesToStorage();
+      renderEntries();
+
+      dictationInput.value = "";
+      interimText = "";
+      generatedEntryInput.value = "";
+      setStatus("Merkintä tallennettu");
+      setHint("Merkintä lisättiin päiväkirjaan.");
+      updateButtons();
+    }
+
+    function clearDraft() {
+      dictationInput.value = "";
+      interimText = "";
+      generatedEntryInput.value = "";
+      if (isListening && recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+      }
+      updateButtons();
+    }
+
+    function exportEntries() {
+      if (entries.length === 0) return;
+
+      const content = [...entries]
+        .sort((a, b) => new Date(a.date) - new Date(b.date))
+        .map((entry, index) => {
+          return [
+            `=== Merkintä ${index + 1} ===`,
+            `Projekti: ${entry.project}`,
+            `Päivä: ${formatDate(entry.date)}`,
+            `Tallennettu: ${formatTimestamp(entry.createdAt)}`,
+            "",
+            entry.generatedEntry,
+            ""
+          ].join("\n");
+        })
+        .join("\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `tyopaivakirja_${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderEntries() {
+      entriesList.innerHTML = "";
+      entriesCount.textContent = `Yhteensä ${entries.length} tallennettua merkintää.`;
+
+      if (entries.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Ei vielä tallennettuja merkintöjä.";
+        entriesList.appendChild(empty);
+        updateButtons();
+        return;
+      }
+
+      const sorted = [...entries].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      sorted.forEach((entry) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "entry";
+
+        const top = document.createElement("div");
+        top.className = "entry-top";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div class="entry-project">${escapeHtml(entry.project)}</div>
+          <div class="entry-date">${escapeHtml(formatDate(entry.date))}</div>
+          <div class="entry-time">Tallennettu ${escapeHtml(formatTimestamp(entry.createdAt))}</div>
+        `;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "secondary";
+        deleteBtn.textContent = "Poista";
+        deleteBtn.addEventListener("click", () => {
+          entries = entries.filter((x) => x.id !== entry.id);
+          saveEntriesToStorage();
+          renderEntries();
+        });
+
+        top.appendChild(info);
+        top.appendChild(deleteBtn);
+
+        const text = document.createElement("div");
+        text.className = "entry-text";
+        text.textContent = entry.generatedEntry;
+
+        wrapper.appendChild(top);
+        wrapper.appendChild(text);
+        entriesList.appendChild(wrapper);
+      });
+
+      updateButtons();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+  </script>
+</body>
+</html>

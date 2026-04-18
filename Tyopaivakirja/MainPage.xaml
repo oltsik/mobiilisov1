@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tyopaivakirja.MainPage"
+             Title="Työpäiväkirja"
+             BackgroundColor="#F8FAFC">
+
+    <Grid>
+        <ScrollView Padding="16" VerticalScrollBarVisibility="Default">
+            <VerticalStackLayout Spacing="16">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Työpäiväkirja"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+                    <Label TextColor="#64748B"
+                           FontSize="14"
+                           LineBreakMode="WordWrap"
+                           Text="Valitse projekti, nauhoita tai kirjoita muistiinpanot, tiivistä OpenAI:lla ja tallenna merkintä. Vie merkinnät tekstitiedostona." />
+                </VerticalStackLayout>
+
+                <Border Stroke="#E2E8F0"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="OpenAI API -avain"
+                               FontAttributes="Bold"
+                               FontSize="14"
+                               TextColor="#0F172A" />
+                        <Entry x:Name="ApiKeyEntry"
+                               IsPassword="True"
+                               Placeholder="sk-..."
+                               BackgroundColor="White"
+                               TextColor="#0F172A" />
+                        <Button x:Name="SaveKeyButton"
+                                Text="Tallenna avain turvallisesti"
+                                Clicked="OnSaveApiKeyClicked"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="14" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Stroke="#E2E8F0"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Uusi merkintä"
+                               FontAttributes="Bold"
+                               FontSize="20"
+                               TextColor="#0F172A" />
+                        <Label Text="Luo päiväkirjamerkintä puheesta tai tekstistä."
+                               TextColor="#64748B"
+                               FontSize="14" />
+
+                        <Label Text="Projekti" FontAttributes="Bold" FontSize="14" TextColor="#0F172A" />
+                        <Picker x:Name="ProjectPicker"
+                                Title="Valitse projekti"
+                                TextColor="#0F172A"
+                                BackgroundColor="#F8FAFC" />
+
+                        <Label Text="Päivämäärä" FontAttributes="Bold" FontSize="14" TextColor="#0F172A" />
+                        <DatePicker x:Name="EntryDatePicker"
+                                    TextColor="#0F172A"
+                                    BackgroundColor="#F8FAFC" />
+
+                        <Label Text="Lisää uusi projekti" FontAttributes="Bold" FontSize="14" TextColor="#0F172A" />
+                        <Entry x:Name="NewProjectEntry"
+                               Placeholder="Esim. Asiakasprojekti A"
+                               TextColor="#0F172A"
+                               BackgroundColor="#F8FAFC"
+                               Completed="OnNewProjectCompleted" />
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Lisää projekti"
+                                    Clicked="OnAddProjectClicked"
+                                    BackgroundColor="#2563EB"
+                                    TextColor="White"
+                                    CornerRadius="14"
+                                    HorizontalOptions="Fill" />
+                            <Button Text="Poista valittu"
+                                    Clicked="OnDeleteProjectClicked"
+                                    BackgroundColor="White"
+                                    TextColor="#0F172A"
+                                    BorderColor="#E2E8F0"
+                                    BorderWidth="1"
+                                    CornerRadius="14"
+                                    HorizontalOptions="Fill" />
+                        </HorizontalStackLayout>
+
+                        <Border BackgroundColor="#F1F5F9"
+                                Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="10">
+                                <HorizontalStackLayout Spacing="10">
+                                    <Button x:Name="RecordButton"
+                                            Text="Aloita nauhoitus"
+                                            Clicked="OnRecordClicked"
+                                            BackgroundColor="#2563EB"
+                                            TextColor="White"
+                                            CornerRadius="14" />
+                                    <Border BackgroundColor="#E2E8F0"
+                                            Padding="8,6"
+                                            VerticalOptions="Center">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="12" />
+                                        </Border.StrokeShape>
+                                        <Label x:Name="RecordStatusLabel"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               TextColor="#334155"
+                                               Text="Valmis nauhoitukseen"
+                                               VerticalTextAlignment="Center" />
+                                    </Border>
+                                </HorizontalStackLayout>
+                                <Label x:Name="RecordHintLabel"
+                                       TextColor="#64748B"
+                                       FontSize="13"
+                                       LineBreakMode="WordWrap"
+                                       Text="Nauhoitus käyttää mikrofonia. Lopetus lähettää äänen OpenAI Whisper -mallille ja tiivistää merkinnän." />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Label Text="Puheesta tunnistettu / oma teksti" FontAttributes="Bold" FontSize="14" TextColor="#0F172A" />
+                        <Editor x:Name="DictationEditor"
+                                AutoSize="TextChanges"
+                                MinimumHeightRequest="120"
+                                Placeholder="Teksti täydentyy nauhoituksen jälkeen. Voit myös kirjoittaa tähän."
+                                TextColor="#0F172A"
+                                BackgroundColor="#F8FAFC" />
+
+                        <Button Text="Tiivistä kirjotetusta tekstistä (ei nauhoitetta)"
+                                Clicked="OnSummarizeTextClicked"
+                                BackgroundColor="White"
+                                TextColor="#0F172A"
+                                BorderColor="#E2E8F0"
+                                BorderWidth="1"
+                                CornerRadius="14" />
+
+                        <Label Text="Luotu päiväkirjamerkintä" FontAttributes="Bold" FontSize="14" TextColor="#0F172A" />
+                        <Editor x:Name="GeneratedEditor"
+                                AutoSize="TextChanges"
+                                MinimumHeightRequest="160"
+                                Placeholder="Valmis merkintä näkyy tässä OpenAI-vastauksen jälkeen..."
+                                TextColor="#0F172A"
+                                BackgroundColor="#F8FAFC" />
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Button x:Name="SaveEntryButton"
+                                    Text="Tallenna merkintä"
+                                    Clicked="OnSaveEntryClicked"
+                                    IsEnabled="False"
+                                    BackgroundColor="#2563EB"
+                                    TextColor="White"
+                                    CornerRadius="14"
+                                    HorizontalOptions="Fill" />
+                            <Button Text="Tyhjennä luonnos"
+                                    Clicked="OnClearDraftClicked"
+                                    BackgroundColor="White"
+                                    TextColor="#0F172A"
+                                    BorderColor="#E2E8F0"
+                                    BorderWidth="1"
+                                    CornerRadius="14"
+                                    HorizontalOptions="Fill" />
+                            <Button x:Name="ExportButton"
+                                    Text="Vie TXT"
+                                    Clicked="OnExportClicked"
+                                    IsEnabled="False"
+                                    BackgroundColor="White"
+                                    TextColor="#0F172A"
+                                    BorderColor="#E2E8F0"
+                                    BorderWidth="1"
+                                    CornerRadius="14"
+                                    HorizontalOptions="Fill" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Stroke="#E2E8F0"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Tallennetut merkinnät"
+                               FontAttributes="Bold"
+                               FontSize="20"
+                               TextColor="#0F172A" />
+                        <Label x:Name="EntriesCountLabel"
+                               Text="Yhteensä 0 tallennettua merkintää."
+                               TextColor="#64748B"
+                               FontSize="14" />
+                        <CollectionView x:Name="EntriesCollection"
+                                        SelectionMode="None">
+                            <CollectionView.EmptyView>
+                                <Label Text="Ei vielä tallennettuja merkintöjä."
+                                       TextColor="#64748B"
+                                       Margin="0,12"
+                                       HorizontalTextAlignment="Center" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,0,12"
+                                            Stroke="#E2E8F0"
+                                            StrokeThickness="1"
+                                            Padding="14"
+                                            BackgroundColor="White">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="16" />
+                                        </Border.StrokeShape>
+                                        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                                              ColumnDefinitions="*,Auto">
+                                            <Label Grid.Row="0"
+                                                   Grid.Column="0"
+                                                   Text="{Binding Project}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#0F172A" />
+                                            <Button Grid.Row="0"
+                                                    Grid.Column="1"
+                                                    Text="Poista"
+                                                    Clicked="OnDeleteEntryClicked"
+                                                    BackgroundColor="White"
+                                                    TextColor="#0F172A"
+                                                    BorderColor="#E2E8F0"
+                                                    BorderWidth="1"
+                                                    CornerRadius="12"
+                                                    Padding="12,6"
+                                                    CommandParameter="{Binding .}" />
+                                            <Label Grid.Row="1"
+                                                   Grid.ColumnSpan="2"
+                                                   Text="{Binding DateDisplay}"
+                                                   FontSize="13"
+                                                   TextColor="#64748B" />
+                                            <Label Grid.Row="2"
+                                                   Grid.ColumnSpan="2"
+                                                   Text="{Binding SavedDisplay}"
+                                                   FontSize="13"
+                                                   TextColor="#64748B" />
+                                            <Label Grid.Row="3"
+                                                   Grid.ColumnSpan="2"
+                                                   Text="{Binding GeneratedEntry}"
+                                                   FontSize="14"
+                                                   TextColor="#0F172A"
+                                                   LineBreakMode="WordWrap" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid x:Name="BusyOverlay"
+              BackgroundColor="#800F172A"
+              IsVisible="False">
+            <Border BackgroundColor="White"
+                    Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="12" MinimumWidthRequest="200">
+                    <ActivityIndicator IsRunning="True"
+                                       Color="#2563EB" />
+                    <Label x:Name="BusyLabel"
+                           Text="Käsitellään..."
+                           HorizontalTextAlignment="Center"
+                           TextColor="#0F172A" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
